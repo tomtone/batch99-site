@@ -11,22 +11,18 @@ a:hover{color:#fff}
 a:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
 h1,h2{font-family:Stencil,Impact,sans-serif;font-weight:800;line-height:1.02;margin:0}
 
-.shell{display:grid;grid-template-columns:var(--side) minmax(0,1fr);min-height:100vh}
-
-.file{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:28px;padding:36px 28px 28px;background:var(--surface);border-right:1px solid var(--line)}
-.patch{display:block;text-decoration:none}
-.patch img{display:block;width:120px;height:120px}
-.patch span{display:block;margin-top:14px;font:800 1.9rem/1 Stencil,Impact,sans-serif;letter-spacing:.03em}
+.shell{min-height:100vh;display:flex;flex-direction:column}
+.shell>main{flex:1}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px clamp(24px,6vw,88px);border-bottom:1px solid var(--line);background:var(--surface)}
+.patch{display:flex;align-items:center;gap:12px;text-decoration:none}
+.patch img{width:40px;height:40px}
+.patch span{font:800 1.5rem/1 Stencil,Impact,sans-serif;letter-spacing:.03em}
 .status{display:flex;align-items:center;gap:10px;margin:0;color:var(--text);font-weight:600;font-size:.95rem}
 .status::before{content:"";width:10px;height:10px;background:var(--amber);flex-shrink:0}
-.file nav{display:grid;gap:2px;counter-reset:ch}
-.file nav a{display:flex;gap:14px;align-items:baseline;padding:9px 0;color:var(--slate-light);text-decoration:none;counter-increment:ch}
-.file nav a::before{content:counter(ch);min-width:1.2em;color:var(--slate);font-weight:600}
-.file nav a:hover{color:var(--text)}
-.file nav a:hover::before{color:var(--cyan)}
-.file .legal-links{margin-top:auto;display:flex;gap:18px;font-size:.9rem}
-.file .legal-links a{color:var(--slate-light)}
-.file .legal-links a[aria-current=page]{color:var(--text)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;padding:24px clamp(24px,6vw,88px) 36px;border-top:1px solid var(--line);color:var(--slate-light);font-size:.95rem}
+.foot nav{display:flex;gap:20px}
+.foot a{color:var(--slate-light)}
+.foot a:hover,.foot a[aria-current=page]{color:var(--text)}
 
 .chapter{padding:clamp(56px,8vw,104px) clamp(24px,6vw,88px);scroll-margin-top:0}
 .chapter>*{max-width:760px}
@@ -34,7 +30,7 @@ h1,h2{font-family:Stencil,Impact,sans-serif;font-weight:800;line-height:1.02;mar
 .chapter p{color:var(--body);margin:0 0 16px}
 .divider{height:32px;margin:0 clamp(24px,6vw,88px);background:url(/assets/web-elements/section-divider.svg) center/1200px 32px no-repeat}
 
-.mission{min-height:100vh;display:grid;align-content:center;gap:40px;background:url(/assets/web-elements/hero-calibration-grid.svg) center/cover no-repeat}
+.mission{min-height:calc(100vh - 77px);display:grid;align-content:center;gap:40px;background:url(/assets/web-elements/hero-calibration-grid.svg) center/cover no-repeat}
 .mission>*{max-width:none}
 .mission-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,.9fr);gap:clamp(32px,5vw,64px);align-items:center}
 .mission h1{font-size:clamp(2.8rem,6.2vw,5.4rem);margin-bottom:24px}
@@ -71,21 +67,8 @@ h1,h2{font-family:Stencil,Impact,sans-serif;font-weight:800;line-height:1.02;mar
 .legal address{font-style:normal}
 
 @media(max-width:900px){
- .shell{grid-template-columns:1fr}
- .file{position:sticky;top:0;z-index:5;height:auto;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px 14px;padding:12px 18px;border-right:0;border-bottom:1px solid var(--line)}
- .patch{display:flex;align-items:center;gap:10px}
- .patch img{width:40px;height:40px}
- .patch span{margin:0;font-size:1.35rem}
- .status{justify-self:end;font-size:.85rem}
- .file nav{grid-column:1/-1;display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}
- .file nav a{padding:6px 0;white-space:nowrap}
- .file nav a::before{display:none}
- .file .legal-links{display:none}
- .chapter{scroll-margin-top:110px}
  .mission{min-height:auto}
  .mission-grid{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.m-foot{display:none}
-@media(max-width:900px){.m-foot{display:flex;gap:20px;padding:24px clamp(24px,6vw,88px) 40px;border-top:1px solid var(--line);font-size:.95rem}.m-foot a{color:var(--slate-light)}}
 .shell>main{min-width:0}.legal{overflow-wrap:break-word}.legal a{overflow-wrap:anywhere}
