@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <rect x="4" y="4" width="120" height="120" rx="26" fill="#11161D" stroke="#35404E" stroke-width="3"/>
+
+  <polygon points="36,52 10,40 16,52 36,60" fill="#00E5FF"/>
+  <polygon points="36,62 18,55 24,66 36,70" fill="#5C6C80"/>
+  <polygon points="92,52 118,40 112,52 92,60" fill="#00E5FF"/>
+  <polygon points="92,62 110,55 104,66 92,70" fill="#5C6C80"/>
+
+  <polygon points="64,20 100,41 100,87 64,108 28,87 28,41"
+           fill="#141B24" stroke="#5C6C80" stroke-width="5" stroke-linejoin="round"/>
+
+  <line x1="46" y1="34" x2="34" y2="41" stroke="#FF9E1B" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="82" y1="34" x2="94" y2="41" stroke="#FF9E1B" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="46" y1="94" x2="34" y2="87" stroke="#FF9E1B" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="82" y1="94" x2="94" y2="87" stroke="#FF9E1B" stroke-width="2.5" stroke-linecap="round"/>
+
+  <rect x="57" y="14" width="14" height="11" rx="2" fill="#6F8096"/>
+  <polygon points="59,25 69,25 66,31 62,31" fill="#6F8096"/>
+  <path d="M 64 31 L 64 36 L 54 36" stroke="#00E5FF" stroke-width="2.2" stroke-linecap="round"/>
+
+  <rect x="51" y="40" width="26" height="2.5" rx="1" fill="#00A8C6"/>
+  <rect x="47" y="45" width="34" height="2.5" rx="1" fill="#00A8C6"/>
+  <rect x="45" y="50" width="38" height="2.5" rx="1" fill="#00A8C6"/>
+
+  <path d="M 46 44 L 41 56 L 43 72 L 51 80 L 51 91 L 57 93 L 57 86 L 61 86 L 61 94 L 67 94 L 67 86 L 71 86 L 71 93 L 77 91 L 77 80 L 85 72 L 87 56 L 82 44 L 78 58 L 66 63 L 62 63 L 50 58 Z"
+        fill="#6F8096"/>
+  <polygon points="48,63 60,68 58,75 49,73" fill="#11161D"/>
+  <polygon points="80,63 68,68 70,75 79,73" fill="#11161D"/>
+  <polygon points="64,73 61,80 67,80" fill="#11161D"/>
+
+  <g stroke="#00E5FF" stroke-width="2.2" stroke-linecap="round">
+    <circle cx="64" cy="54" r="6"/>
+    <line x1="64" y1="44" x2="64" y2="50"/>
+    <line x1="64" y1="58" x2="64" y2="64"/>
+    <line x1="54" y1="54" x2="60" y2="54"/>
+    <line x1="68" y1="54" x2="74" y2="54"/>
+  </g>
+</svg>
