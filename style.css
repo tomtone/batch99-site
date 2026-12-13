@@ -74,25 +74,15 @@ h1,h2{font-family:Stencil,Impact,sans-serif;font-weight:800;line-height:1.02;mar
 .cs.is-done .cs-stage{animation:cs-cure 1.6s ease-out}
 @keyframes cs-cure{0%{filter:drop-shadow(0 0 0 rgb(0 229 255/0))}25%{filter:drop-shadow(0 0 28px rgb(0 229 255/.55))}100%{filter:drop-shadow(0 0 0 rgb(0 229 255/0))}}
 
-.cs-hud{position:absolute;right:0;top:4%;width:min(250px,42%);border:28px solid transparent;border-image:url(/assets/web-elements/product-card-hud-frame.svg) 40 fill / 28px stretch;padding:2px 4px;font-size:.9rem;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transform:translateZ(60px)}
-.cs-hud h2{font:600 .95rem/1.3 Barlow,Arial,sans-serif;color:var(--slate-light);margin:0 0 10px}
-.cs-hud dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
-.cs-hud dt{color:var(--slate-light)}
-.cs-hud dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
-.cs-hud .live{color:var(--cyan)}
-.cs.is-done .cs-hud .live{color:var(--amber)}
-.cs-replay{margin-top:12px;width:100%;min-height:40px;border:1px solid var(--slate);background:transparent;color:var(--text);font:600 .9rem Barlow,Arial,sans-serif;cursor:pointer}
-.cs-replay:hover{border-color:var(--cyan)}
-.cs-replay:disabled{opacity:.45;cursor:default}
 
-.js .cs-brief h1 .ch{clip-path:inset(100% 0 0 0);animation:cs-type .5s steps(6) forwards;animation-delay:calc(var(--i)*45ms + .25s)}
-@keyframes cs-type{0%{clip-path:inset(100% 0 0 0);color:var(--cyan)}80%{color:var(--cyan)}100%{clip-path:inset(0 0 0 0);color:var(--text)}}
+.js .cs-brief h1 .ch{clip-path:inset(100% 0 0 0);animation:cs-type .5s steps(6) calc(var(--i)*45ms + .25s) forwards,cs-cool .9s ease-out calc(var(--i)*45ms + .25s) both}
+@keyframes cs-type{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes cs-cool{from{color:var(--cyan)}to{color:var(--text)}}
 
 @media(max-width:900px){
  .cs-main{grid-template-columns:1fr;grid-template-areas:"stage" "brief";padding-top:84px}
  .cs-brief{padding-top:0}
  .cs-stage{width:min(100%,78vw)}
- .cs-hud{position:relative;right:auto;top:auto;width:100%;max-width:340px;margin-top:8px;transform:none}
 }
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition:none!important}

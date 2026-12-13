@@ -3,9 +3,6 @@ const root = document.querySelector(".cs");
 const stage = document.querySelector("[data-stage]");
 const canvas = stage.querySelector("canvas");
 const ctx = canvas.getContext("2d");
-const layerOut = document.querySelector("[data-layer]");
-const stateOut = document.querySelector("[data-state]");
-const replay = document.querySelector("[data-replay]");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)");
 const LAYERS = 240;
 const DURATION = 6500;
@@ -46,7 +43,6 @@ function frame(t) {
   const x = 0.5 + 0.4 * Math.sin(t / 120) * Math.sin(Math.PI * Math.min(p * 1.15 + 0.08, 1));
   stage.style.setProperty("--p", p);
   stage.style.setProperty("--x", x);
-  layerOut.textContent = layer;
 
   const w = canvas.clientWidth;
   const h = canvas.clientHeight;
@@ -73,8 +69,6 @@ function finish() {
   root.classList.remove("is-printing");
   root.classList.add("is-done");
   stage.style.setProperty("--x", 0.5);
-  stateOut.textContent = "Fertig";
-  replay.disabled = false;
 }
 
 function print() {
@@ -86,13 +80,9 @@ function print() {
   root.classList.remove("is-done");
   root.classList.add("is-printing");
   stage.style.setProperty("--p", 0);
-  stateOut.textContent = "Druckt";
-  replay.disabled = true;
   raf = requestAnimationFrame(frame);
 }
 
-replay.hidden = reduce.matches;
-replay.addEventListener("click", print);
 addEventListener("resize", fit);
 
 if (matchMedia("(pointer: fine)").matches && !reduce.matches) {
