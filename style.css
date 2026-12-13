@@ -88,10 +88,10 @@ h1,h2{font-family:Stencil,Impact,sans-serif;font-weight:800;line-height:1.02;mar
 }
 
 /* Serial-number stamp, punched into the emblem after the print cures. Sized in container units so it scales with the stage. */
-.cs-stamp{position:absolute;left:60%;top:77%;display:flex;align-items:baseline;transform:rotate(-8deg);transform-origin:left top;font:600 7.6cqi/1 Barlow,Arial,sans-serif;text-transform:uppercase;letter-spacing:.07em;pointer-events:none}
+.cs-stamp{position:absolute;left:52%;top:84%;display:flex;align-items:baseline;transform:rotate(-17deg);transform-origin:left top;font:600 10cqi/1 Barlow,Arial,sans-serif;text-transform:uppercase;letter-spacing:.07em;pointer-events:none}
 .cs-stamp::before{content:"";position:absolute;inset:-45% -14%;background:url(/assets/dust-specks.svg) center/220px;-webkit-mask:radial-gradient(closest-side,#000 35%,transparent);mask:radial-gradient(closest-side,#000 35%,transparent);opacity:.7;transition:opacity 1.4s ease-out}
 .js .cs-stamp:not(.is-stamped)::before{opacity:0}
-.cs-stamp .ch{display:inline-block;color:#f2efe8;opacity:calc(.72 + var(--d)*.28);transform:translateY(var(--y)) rotate(var(--r));text-shadow:0 -1px 0 rgb(0 0 0/.85),0 0 .22em rgb(255 255 255/.3);-webkit-mask:url(/assets/dust.svg) 0 0/160px;mask:url(/assets/dust.svg) 0 0/160px}
+.cs-stamp .ch{display:inline-block;color:#f2efe8;-webkit-text-stroke:.035em currentColor;paint-order:stroke fill;opacity:calc(.72 + var(--d)*.28);transform:translateY(var(--y)) rotate(var(--r));text-shadow:0 -1px 0 rgb(0 0 0/.85),0 0 .22em rgb(255 255 255/.3);-webkit-mask:url(/assets/dust.svg) 0 0/160px;mask:url(/assets/dust.svg) 0 0/160px}
 .cs-stamp .gap{width:.42em}
 .js .cs-stamp .ch{opacity:0}
 .js .cs-stamp .ch.hit{opacity:calc(.72 + var(--d)*.28);animation:cs-punch .38s cubic-bezier(.2,1.6,.3,1) both}
