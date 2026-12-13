@@ -78,6 +78,7 @@ const letters = [...stage.querySelectorAll(".cs-stamp .ch")];
 function stamp() {
   letters.forEach((ch, i) => setTimeout(() => {
     ch.classList.add("hit");
+    ch.parentElement.classList.add("is-stamped");
     stage.classList.remove("is-hit");
     void stage.offsetWidth;
     stage.classList.add("is-hit");
@@ -95,7 +96,7 @@ function stamp() {
 }
 
 function print() {
-  if (reduce.matches) { letters.forEach(ch => ch.classList.add("hit")); return; }
+  if (reduce.matches) { letters.forEach(ch => ch.classList.add("hit")); letters[0]?.parentElement.classList.add("is-stamped"); return; }
   cancelAnimationFrame(raf);
   fit();
   sparks = [];
