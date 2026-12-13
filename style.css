@@ -56,7 +56,8 @@ h1,h2{font-family:Stencil,Impact,sans-serif;font-weight:800;line-height:1.02;mar
 .btn:hover{color:var(--bg);background:#ffb347;box-shadow:0 0 0 4px rgb(255 158 27/.18),0 10px 30px -12px var(--amber)}
 .cs-cta small{color:var(--slate-light);font-size:.95rem}
 .cs-divider{display:block;width:100%;max-width:560px;height:auto;margin:40px 0 24px}
-.cs-modules{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px 28px}
+.cs-modules{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:14px 28px}
+@media(max-width:340px){.cs-modules{grid-template-columns:minmax(0,1fr)}}
 .cs-modules li{display:flex;align-items:center;gap:10px;color:var(--slate-light);font-size:.95rem}
 .cs-modules img{width:36px;height:36px}
 
