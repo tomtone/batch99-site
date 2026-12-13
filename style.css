@@ -75,8 +75,8 @@ h1,h2{font-family:Stencil,Impact,sans-serif;font-weight:800;line-height:1.02;mar
 @keyframes cs-cure{0%{filter:drop-shadow(0 0 0 rgb(0 229 255/0))}25%{filter:drop-shadow(0 0 28px rgb(0 229 255/.55))}100%{filter:drop-shadow(0 0 0 rgb(0 229 255/0))}}
 
 
-.js .cs-brief h1 .ch{clip-path:inset(100% 0 0 0);animation:cs-type .5s steps(6) calc(var(--i)*45ms + .25s) forwards,cs-cool .9s ease-out calc(var(--i)*45ms + .25s) both}
-@keyframes cs-type{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+.js .cs-brief h1 .ch{clip-path:inset(100% -10% -10% -10%);animation:cs-type .5s steps(6) calc(var(--i)*45ms + .25s) forwards,cs-cool .9s ease-out calc(var(--i)*45ms + .25s) both}
+@keyframes cs-type{from{clip-path:inset(100% -10% -10% -10%)}to{clip-path:inset(-40% -10% -10% -10%)}}
 @keyframes cs-cool{from{color:var(--cyan)}to{color:var(--text)}}
 
 @media(max-width:900px){
