@@ -43,11 +43,8 @@ h1,h2{font-family:Stencil,Impact,sans-serif;font-weight:800;line-height:1.02;mar
 .cs:hover .cs-bed-lit{opacity:1}
 
 .cs-main{min-height:calc(100dvh - 75px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:"brief stage";align-items:center;gap:clamp(24px,4vw,64px);padding:clamp(28px,4vw,56px) var(--pad)}
-.cs-mark{position:absolute;top:24px;left:var(--pad);display:flex;align-items:center;gap:12px;text-decoration:none;z-index:2}
-.cs-mark img{width:36px;height:36px}
-.cs-mark span{font:800 1.4rem/1 Stencil,Impact,sans-serif;letter-spacing:.03em}
 
-.cs-brief{grid-area:brief;max-width:36rem;padding-top:56px}
+.cs-brief{grid-area:brief;max-width:36rem}
 .cs-brief h1{font-size:clamp(3rem,7vw,6.4rem);line-height:.95;margin-bottom:28px}
 .cs-brief h1 .ch{display:inline-block;white-space:pre}
 .cs-brief p{color:var(--body);font-size:1.15rem;margin:0 0 28px;max-width:30rem}
@@ -61,7 +58,7 @@ h1,h2{font-family:Stencil,Impact,sans-serif;font-weight:800;line-height:1.02;mar
 .cs-modules img{width:36px;height:36px}
 
 .cs-stage-wrap{grid-area:stage;position:relative;display:grid;place-items:center;perspective:1400px}
-.cs-stage{--p:1;--x:.5;position:relative;width:min(100%,62vh,620px);aspect-ratio:1;transform:rotateX(calc(var(--ty)*-8deg)) rotateY(calc(var(--tx)*10deg));transform-style:preserve-3d;transition:transform .25s ease-out}
+.cs-stage{--p:1;--x:.5;position:relative;container-type:inline-size;width:min(100%,62vh,620px);aspect-ratio:1;transform:rotateX(calc(var(--ty)*-8deg)) rotateY(calc(var(--tx)*10deg));transform-style:preserve-3d;transition:transform .25s ease-out}
 .cs-stage img{position:absolute;inset:0;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
 .cs-ghost{opacity:.1;filter:grayscale(1) brightness(1.6)}
 .cs-print{clip-path:inset(calc((1 - var(--p))*100%) 0 0 0)}
@@ -80,7 +77,7 @@ h1,h2{font-family:Stencil,Impact,sans-serif;font-weight:800;line-height:1.02;mar
 @keyframes cs-cool{from{color:var(--cyan)}to{color:var(--text)}}
 
 @media(max-width:900px){
- .cs-main{grid-template-columns:1fr;grid-template-areas:"stage" "brief";padding-top:84px}
+ .cs-main{grid-template-columns:1fr;grid-template-areas:"stage" "brief";padding-top:28px}
  .cs-brief{padding-top:0}
  .cs-stage{width:min(100%,78vw)}
 }
@@ -89,3 +86,13 @@ h1,h2{font-family:Stencil,Impact,sans-serif;font-weight:800;line-height:1.02;mar
  .js .cs-brief h1 .ch{clip-path:none}
  .cs-stage{transform:none}
 }
+
+/* Serial-number stamp, punched into the emblem after the print cures. Sized in container units so it scales with the stage. */
+.cs-stamp{position:absolute;right:4%;bottom:7%;display:flex;align-items:baseline;transform:rotate(-8deg);transform-origin:right bottom;font:600 5.6cqi/1 Barlow,Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;pointer-events:none}
+.cs-stamp .ch{display:inline-block;color:#9aa8b9;opacity:var(--d);transform:translateY(var(--y)) rotate(var(--r));text-shadow:0 -1px 0 rgb(0 0 0/.9),0 1px 0 rgb(255 255 255/.14),0 0 1px rgb(0 0 0/.6)}
+.cs-stamp .gap{width:.45em}
+.js .cs-stamp .ch{opacity:0}
+.js .cs-stamp .ch.hit{opacity:var(--d);animation:cs-punch .38s cubic-bezier(.2,1.6,.3,1) both}
+@keyframes cs-punch{0%{opacity:0;transform:translateY(var(--y)) rotate(var(--r)) scale(1.9);color:#fff;text-shadow:0 0 12px rgb(255 255 255/.9)}35%{opacity:1;transform:translateY(var(--y)) rotate(var(--r)) scale(.92);color:#fff}100%{opacity:var(--d);transform:translateY(var(--y)) rotate(var(--r)) scale(1);color:#9aa8b9}}
+.cs-stage.is-hit{animation:cs-knock .12s linear}
+@keyframes cs-knock{50%{translate:0 2px}}

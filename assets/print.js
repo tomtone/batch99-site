@@ -62,6 +62,7 @@ function frame(t) {
     ctx.fillRect(s.x, s.y, 2, 2);
   }
   if (raw < 1 || sparks.length) raf = requestAnimationFrame(frame);
+  else raf = 0;
   if (raw >= 1 && root.classList.contains("is-printing")) finish();
 }
 
@@ -69,10 +70,32 @@ function finish() {
   root.classList.remove("is-printing");
   root.classList.add("is-done");
   stage.style.setProperty("--x", 0.5);
+  setTimeout(stamp, 900);
+}
+
+// Punches "BATCH 99" letter by letter like a serial number, after the cure glow.
+const letters = [...stage.querySelectorAll(".cs-stamp .ch")];
+function stamp() {
+  letters.forEach((ch, i) => setTimeout(() => {
+    ch.classList.add("hit");
+    stage.classList.remove("is-hit");
+    void stage.offsetWidth;
+    stage.classList.add("is-hit");
+    const c = canvas.getBoundingClientRect();
+    const l = ch.getBoundingClientRect();
+    const x = (l.left + l.width / 2 - c.left) / c.width * canvas.clientWidth;
+    const y = (l.top + l.height / 2 - c.top) / c.height * canvas.clientHeight;
+    for (let k = 0; k < 14; k++) {
+      const a = Math.random() * Math.PI * 2;
+      const v = 0.8 + Math.random() * 2.2;
+      sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 0.6, life: 1, c: Math.random() < 0.6 ? "255,255,255" : "255,158,27" });
+    }
+    if (!raf) raf = requestAnimationFrame(frame);
+  }, i * 140));
 }
 
 function print() {
-  if (reduce.matches) return;
+  if (reduce.matches) { letters.forEach(ch => ch.classList.add("hit")); return; }
   cancelAnimationFrame(raf);
   fit();
   sparks = [];
