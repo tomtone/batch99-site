@@ -62,6 +62,7 @@ function frame(t) {
     ctx.fillRect(s.x, s.y, 2, 2);
   }
   if (raw < 1 || sparks.length) raf = requestAnimationFrame(frame);
+  else raf = 0;
   if (raw >= 1 && root.classList.contains("is-printing")) finish();
 }
 
@@ -69,10 +70,31 @@ function finish() {
   root.classList.remove("is-printing");
   root.classList.add("is-done");
   stage.style.setProperty("--x", 0.5);
+  setTimeout(stamp, 900);
+}
+
+// One hit for the whole serial, like a punch die, after the cure glow.
+const plate = stage.querySelector(".cs-stamp");
+function stamp() {
+  plate.classList.add("is-stamped");
+  stage.classList.add("is-hit");
+  const c = canvas.getBoundingClientRect();
+  const l = plate.getBoundingClientRect();
+  const sx = canvas.clientWidth / c.width;
+  const sy = canvas.clientHeight / c.height;
+  for (let k = 0; k < 70; k++) {
+    const t = Math.random();
+    const x = (l.left + l.width * t - c.left) * sx;
+    const y = (l.bottom - l.height * t - c.top) * sy;
+    const a = Math.random() * Math.PI * 2;
+    const v = 0.8 + Math.random() * 2.8;
+    sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 0.6, life: 1, c: Math.random() < 0.6 ? "255,255,255" : "255,158,27" });
+  }
+  if (!raf) raf = requestAnimationFrame(frame);
 }
 
 function print() {
-  if (reduce.matches) return;
+  if (reduce.matches) { plate.classList.add("is-stamped"); return; }
   cancelAnimationFrame(raf);
   fit();
   sparks = [];
