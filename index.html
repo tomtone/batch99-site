@@ -2,37 +2,50 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Batch99</title>
-<meta name="description" content="Batch99 entwickelt und fertigt 3D-gedruckte Produkte.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Batch99 · Bald verfügbar</title>
+<meta name="description" content="Batch99 fertigt 3D-gedruckte Produkte in kleinen Serien. Der Shop öffnet, sobald die erste Serie freigegeben ist.">
 <meta name="theme-color" content="#11161d">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta property="og:title" content="Batch99">
-<meta property="og:description" content="Batch99 entwickelt und fertigt 3D-gedruckte Produkte.">
+<meta property="og:title" content="Batch99 · Bald verfügbar">
+<meta property="og:description" content="3D-gedruckte Produkte in kleinen Serien. Die erste Charge ist im Druck.">
 <meta property="og:image" content="https://www.batch99.de/assets/batch99-logo-512.png">
+<link rel="preload" href="/assets/fonts/stencil-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/batch99-logo-1024.webp" as="image">
 <link rel="stylesheet" href="/style.css">
+<script>document.documentElement.classList.add("js")</script>
+<script type="module" src="/assets/print.js"></script>
 </head>
 <body>
-<main>
-<header><a class="brand" href="/" aria-current="page"><img src="/assets/batch99-favicon.svg" alt="" width="36" height="36"><span>BATCH<b>99</b></span></a><nav><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></nav></header>
-<section class="hero">
-<div>
-<p class="eyebrow">3D-DRUCK · KLEINSERIEN</p>
-<h1>Batch99</h1>
-<p class="lead">Batch99 entwickelt und fertigt 3D-gedruckte Produkte in kleinen Serien. Das Unternehmen befindet sich im Aufbau.</p>
+<div class="shell cs">
+<div class="cs-bed" aria-hidden="true"></div>
+<div class="cs-bed-lit" aria-hidden="true"></div>
+<a class="cs-mark" href="/" aria-label="Batch99 Startseite"><img src="/assets/batch99-favicon.svg" alt="" width="36" height="36"><span>Batch99</span></a>
+<main class="cs-main">
+<section class="cs-brief" aria-labelledby="cs-title">
+<h1 id="cs-title"><span class="sr-only">Die erste Charge ist im Druck.</span><span aria-hidden="true" data-print-text>Die erste Charge ist im Druck.</span></h1>
+<p>Batch99 fertigt 3D-gedruckte Produkte in kleinen Serien. Der Shop öffnet, sobald die erste Serie freigegeben ist.</p>
+<div class="cs-cta"><a class="btn" href="mailto:info@batch99.de">E-Mail schreiben</a><small>info@batch99.de</small></div>
+<img class="cs-divider" src="/assets/web-elements/section-divider.svg" alt="" width="1200" height="32">
+<ul class="cs-modules" aria-label="Was Batch99 anbieten wird">
+<li><img src="/assets/web-elements/icon-auto-production.svg" alt="" width="36" height="36">Eigene Produktion</li>
+<li><img src="/assets/web-elements/icon-custom-specs.svg" alt="" width="36" height="36">Sonderaufträge</li>
+<li><img src="/assets/web-elements/icon-fast-dispatch.svg" alt="" width="36" height="36">Einzelteil und Serie</li>
+</ul>
+</section>
+<div class="cs-stage-wrap">
+<div class="cs-stage" data-stage>
+<img class="cs-ghost" src="/assets/batch99-logo-1024.webp" alt="" width="1024" height="1024">
+<img class="cs-print" src="/assets/batch99-logo-1024.webp" alt="Batch99 Emblem" width="1024" height="1024">
+<div class="cs-layer" aria-hidden="true"></div>
+<svg class="cs-nozzle" viewBox="22 12 20 20" aria-hidden="true"><rect x="24" y="14" width="16" height="10" rx="2" fill="#6F8096"/><polygon points="26,24 38,24 34,31 30,31" fill="#6F8096"/></svg>
+<canvas class="cs-sparks" aria-hidden="true"></canvas>
 </div>
-<img src="/assets/batch99-logo-512.webp" alt="Batch99 Logo" width="512" height="512">
-</section>
-<section class="features" aria-label="Arbeitsweise">
-<div class="feature"><img src="/assets/web-elements/icon-auto-production.svg" alt="" width="48" height="48"><h3>Eigene Fertigung</h3><p>Produkte entstehen auf eigenen 3D-Druckern, nicht bei Zwischenhändlern.</p></div>
-<div class="feature"><img src="/assets/web-elements/icon-custom-specs.svg" alt="" width="48" height="48"><h3>Geprüft vor der Serie</h3><p>Jedes Modell wird am Prototyp kalibriert und getestet, bevor es in Serie geht.</p></div>
-<div class="feature"><img src="/assets/web-elements/icon-fast-dispatch.svg" alt="" width="48" height="48"><h3>Einzelstück bis Kleinserie</h3><p>Der Verkauf startet, sobald der Aufbau abgeschlossen ist.</p></div>
-</section>
-<h2>Kontakt</h2>
-<p><a href="mailto:info@batch99.de">info@batch99.de</a></p>
-<footer>Batch99 · Thomas von Gostomski · <a href="mailto:info@batch99.de">info@batch99.de</a></footer>
+</div>
 </main>
+<footer class="foot"><span>Batch99, Inhaber Thomas von Gostomski</span><nav aria-label="Rechtliches"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></nav></footer>
+</div>
 </body>
 </html>
