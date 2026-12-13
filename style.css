@@ -93,8 +93,8 @@ h1,h2{font-family:Stencil,Impact,sans-serif;font-weight:800;line-height:1.02;mar
 .js .cs-stamp:not(.is-stamped)::before{opacity:0}
 .cs-stamp .ch{display:inline-block;color:#f2efe8;-webkit-text-stroke:.035em currentColor;paint-order:stroke fill;opacity:calc(.72 + var(--d)*.28);transform:translateY(var(--y)) rotate(var(--r));text-shadow:0 -1px 0 rgb(0 0 0/.85),0 0 .22em rgb(255 255 255/.3);-webkit-mask:url(/assets/dust.svg) 0 0/160px;mask:url(/assets/dust.svg) 0 0/160px}
 .cs-stamp .gap{width:.42em}
-.js .cs-stamp .ch{opacity:0}
-.js .cs-stamp .ch.hit{opacity:calc(.72 + var(--d)*.28);animation:cs-punch .38s cubic-bezier(.2,1.6,.3,1) both}
-@keyframes cs-punch{0%{opacity:0;transform:translateY(var(--y)) rotate(var(--r)) scale(1.9);text-shadow:0 0 14px rgb(255 255 255/.95)}35%{opacity:1;transform:translateY(var(--y)) rotate(var(--r)) scale(.92)}100%{transform:translateY(var(--y)) rotate(var(--r)) scale(1)}}
-.cs-stage.is-hit{animation:cs-knock .12s linear}
-@keyframes cs-knock{50%{translate:0 2px}}
+.js .cs-stamp:not(.is-stamped){visibility:hidden}
+.js .cs-stamp.is-stamped{animation:cs-slam .42s cubic-bezier(.2,1.5,.3,1) both}
+@keyframes cs-slam{0%{opacity:0;transform:rotate(-17deg) scale(1.7);filter:brightness(2.4) drop-shadow(0 0 14px rgb(255 255 255/.9))}30%{opacity:1;transform:rotate(-17deg) scale(.94);filter:brightness(1.8) drop-shadow(0 0 8px rgb(255 255 255/.6))}100%{transform:rotate(-17deg) scale(1);filter:none}}
+.cs-stage.is-hit{animation:cs-knock .2s linear}
+@keyframes cs-knock{25%{translate:1px 4px}60%{translate:-1px -1px}}

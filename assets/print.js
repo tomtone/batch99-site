@@ -73,30 +73,28 @@ function finish() {
   setTimeout(stamp, 900);
 }
 
-// Punches "BATCH 99" letter by letter like a serial number, after the cure glow.
-const letters = [...stage.querySelectorAll(".cs-stamp .ch")];
+// One hit for the whole serial, like a punch die, after the cure glow.
+const plate = stage.querySelector(".cs-stamp");
 function stamp() {
-  letters.forEach((ch, i) => setTimeout(() => {
-    ch.classList.add("hit");
-    ch.parentElement.classList.add("is-stamped");
-    stage.classList.remove("is-hit");
-    void stage.offsetWidth;
-    stage.classList.add("is-hit");
-    const c = canvas.getBoundingClientRect();
-    const l = ch.getBoundingClientRect();
-    const x = (l.left + l.width / 2 - c.left) / c.width * canvas.clientWidth;
-    const y = (l.top + l.height / 2 - c.top) / c.height * canvas.clientHeight;
-    for (let k = 0; k < 14; k++) {
-      const a = Math.random() * Math.PI * 2;
-      const v = 0.8 + Math.random() * 2.2;
-      sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 0.6, life: 1, c: Math.random() < 0.6 ? "255,255,255" : "255,158,27" });
-    }
-    if (!raf) raf = requestAnimationFrame(frame);
-  }, i * 140));
+  plate.classList.add("is-stamped");
+  stage.classList.add("is-hit");
+  const c = canvas.getBoundingClientRect();
+  const l = plate.getBoundingClientRect();
+  const sx = canvas.clientWidth / c.width;
+  const sy = canvas.clientHeight / c.height;
+  for (let k = 0; k < 70; k++) {
+    const t = Math.random();
+    const x = (l.left + l.width * t - c.left) * sx;
+    const y = (l.bottom - l.height * t - c.top) * sy;
+    const a = Math.random() * Math.PI * 2;
+    const v = 0.8 + Math.random() * 2.8;
+    sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 0.6, life: 1, c: Math.random() < 0.6 ? "255,255,255" : "255,158,27" });
+  }
+  if (!raf) raf = requestAnimationFrame(frame);
 }
 
 function print() {
-  if (reduce.matches) { letters.forEach(ch => ch.classList.add("hit")); letters[0]?.parentElement.classList.add("is-stamped"); return; }
+  if (reduce.matches) { plate.classList.add("is-stamped"); return; }
   cancelAnimationFrame(raf);
   fit();
   sparks = [];
