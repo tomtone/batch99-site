@@ -2,69 +2,58 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Batch99 · 3D-Druck in kleinen Serien</title>
-<meta name="description" content="Batch99 entwickelt und fertigt 3D-gedruckte Produkte in kleinen Serien. Der Shop ist im Aufbau, Sonderaufträge per E-Mail.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Batch99 · Bald verfügbar</title>
+<meta name="description" content="Batch99 fertigt 3D-gedruckte Produkte in kleinen Serien. Der Shop öffnet, sobald die erste Serie freigegeben ist.">
 <meta name="theme-color" content="#11161d">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta property="og:title" content="Batch99">
-<meta property="og:description" content="3D-gedruckte Produkte in kleinen Serien. Der Shop ist im Aufbau.">
+<meta property="og:title" content="Batch99 · Bald verfügbar">
+<meta property="og:description" content="3D-gedruckte Produkte in kleinen Serien. Die erste Charge ist im Druck.">
 <meta property="og:image" content="https://www.batch99.de/assets/batch99-logo-512.png">
 <link rel="preload" href="/assets/fonts/stencil-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/batch99-logo-1024.webp" as="image">
 <link rel="stylesheet" href="/style.css">
+<script>document.documentElement.classList.add("js")</script>
+<script type="module" src="/assets/print.js"></script>
 </head>
 <body>
-<div class="shell">
-<header class="top">
-<a class="patch" href="/" aria-label="Batch99 Startseite"><img src="/assets/batch99-favicon.svg" alt="" width="40" height="40"><span>Batch99</span></a>
-<p class="status">Shop im Aufbau</p>
-</header>
-<main>
-<section class="chapter mission" id="auftrag" aria-labelledby="auftrag-title">
-<div class="mission-grid">
-<div>
-<h1 id="auftrag-title">Die Charge, die aus der Reihe fällt.</h1>
-<p class="lead">Batch99 entwickelt und fertigt 3D-gedruckte Produkte in kleinen Serien. Der Shop öffnet, sobald die erste Serie freigegeben ist.</p>
-<div class="actions"><a class="btn" href="mailto:info@batch99.de">E-Mail schreiben</a><a class="btn ghost" href="#sonderauftraege">Sonderauftrag anfragen</a></div>
-</div>
-<div class="hud">
-<h3>Lagebericht</h3>
-<dl>
-<div><dt>Werkstatt</dt><dd>Im Aufbau</dd></div>
-<div><dt>Shop</dt><dd>Noch geschlossen</dd></div>
-<div><dt>Erste Serie</dt><dd>In Vorbereitung</dd></div>
-<div><dt>Sonderaufträge</dt><dd>Anfrage per E-Mail</dd></div>
-</dl>
-</div>
-</div>
-</section>
-<div class="divider" aria-hidden="true"></div>
-<section class="chapter" id="fertigung" aria-labelledby="fertigung-title">
-<h2 id="fertigung-title">Fertigung</h2>
-<p>Was wir verkaufen, entwerfen und drucken wir selbst.</p>
-<ul class="ops">
-<li><img src="/assets/web-elements/icon-auto-production.svg" alt="" width="64" height="64"><div><h3>Eigene Produktion</h3><p>Jedes Teil läuft auf unseren eigenen Druckern. Kein Zwischenhändler, kein Lager in Übersee.</p></div></li>
-<li><img src="/assets/web-elements/icon-custom-specs.svg" alt="" width="64" height="64"><div><h3>Kalibriert und geprüft</h3><p>Bevor eine Serie startet, wird das Modell als Prototyp gedruckt, belastet und nachgebessert.</p></div></li>
-<li><img src="/assets/web-elements/icon-fast-dispatch.svg" alt="" width="64" height="64"><div><h3>Einzelteil oder Serie</h3><p>Vom Einzelstück bis zur Kleinserie, verpackt und versendet aus der eigenen Werkstatt.</p></div></li>
+<div class="shell cs">
+<div class="cs-bed" aria-hidden="true"></div>
+<div class="cs-bed-lit" aria-hidden="true"></div>
+<a class="cs-mark" href="/" aria-label="Batch99 Startseite"><img src="/assets/batch99-favicon.svg" alt="" width="36" height="36"><span>Batch99</span></a>
+<main class="cs-main">
+<section class="cs-brief" aria-labelledby="cs-title">
+<h1 id="cs-title"><span class="sr-only">Die erste Charge ist im Druck.</span><span aria-hidden="true" data-print-text>Die erste Charge ist im Druck.</span></h1>
+<p>Batch99 fertigt 3D-gedruckte Produkte in kleinen Serien. Der Shop öffnet, sobald die erste Serie freigegeben ist.</p>
+<div class="cs-cta"><a class="btn" href="mailto:info@batch99.de">E-Mail schreiben</a><small>info@batch99.de</small></div>
+<img class="cs-divider" src="/assets/web-elements/section-divider.svg" alt="" width="1200" height="32">
+<ul class="cs-modules" aria-label="Was Batch99 anbieten wird">
+<li><img src="/assets/web-elements/icon-auto-production.svg" alt="" width="36" height="36">Eigene Produktion</li>
+<li><img src="/assets/web-elements/icon-custom-specs.svg" alt="" width="36" height="36">Sonderaufträge</li>
+<li><img src="/assets/web-elements/icon-fast-dispatch.svg" alt="" width="36" height="36">Einzelteil und Serie</li>
 </ul>
 </section>
-<div class="divider" aria-hidden="true"></div>
-<section class="chapter" id="sonderauftraege" aria-labelledby="sonder-title">
-<h2 id="sonder-title">Sonderaufträge</h2>
-<div class="hud order">
-<p>Du brauchst ein Teil, das es so nicht zu kaufen gibt? Eine Halterung, ein Ersatzteil, eine kleine Serie für dein Projekt.</p>
-<p>Schick uns Maße, Fotos oder eine Skizze. Wir melden uns mit einer Einschätzung zu Machbarkeit, Material und Preis.</p>
-<div class="actions"><a class="btn" href="mailto:info@batch99.de?subject=Sonderauftrag">Sonderauftrag anfragen</a></div>
+<div class="cs-stage-wrap">
+<div class="cs-stage" data-stage>
+<img class="cs-ghost" src="/assets/batch99-logo-1024.webp" alt="" width="1024" height="1024">
+<img class="cs-print" src="/assets/batch99-logo-1024.webp" alt="Batch99 Emblem" width="1024" height="1024">
+<div class="cs-layer" aria-hidden="true"></div>
+<svg class="cs-nozzle" viewBox="22 12 20 20" aria-hidden="true"><rect x="24" y="14" width="16" height="10" rx="2" fill="#6F8096"/><polygon points="26,24 38,24 34,31 30,31" fill="#6F8096"/></svg>
+<canvas class="cs-sparks" aria-hidden="true"></canvas>
 </div>
-</section>
-<div class="divider" aria-hidden="true"></div>
-<section class="chapter contact" id="kontakt" aria-labelledby="kontakt-title">
-<h2 id="kontakt-title">Kontakt</h2>
-<p><a class="mail" href="mailto:info@batch99.de">info@batch99.de</a></p>
-<address>Batch99, Inhaber Thomas von Gostomski<br>c/o Wamoco GmbH, Langenstraße 6-8, 28195 Bremen</address>
-</section>
+<aside class="cs-hud" aria-label="Druckanzeige">
+<h2>Druckauftrag Emblem</h2>
+<dl>
+<dt>Schicht</dt><dd><span data-layer>240</span> / 240</dd>
+<dt>Düse</dt><dd>215 °C</dd>
+<dt>Bett</dt><dd>60 °C</dd>
+<dt>Status</dt><dd class="live" data-state>Fertig</dd>
+</dl>
+<button class="cs-replay" type="button" data-replay>Nochmal drucken</button>
+</aside>
+</div>
 </main>
 <footer class="foot"><span>Batch99, Inhaber Thomas von Gostomski</span><nav aria-label="Rechtliches"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></nav></footer>
 </div>
