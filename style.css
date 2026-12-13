@@ -20,7 +20,7 @@ a:focus-visible{outline:2px solid var(--signal);outline-offset:4px}
 .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:end;gap:clamp(24px,5vw,72px);padding-top:clamp(32px,6vw,72px)}
 .hero h1{margin:0;font:800 1rem/0.8 Stencil,Impact,sans-serif;text-transform:uppercase;color:var(--paint);-webkit-mask:url(/assets/wear.svg) 0 0/900px 900px;mask:url(/assets/wear.svg) 0 0/900px 900px}
 .hero h1 .batch{display:block;font-size:clamp(3rem,8.5vw,7.4rem);letter-spacing:.06em;color:var(--steel);margin:0 0 .22em .04em}
-.hero h1 .num{display:block;font-size:clamp(14rem,40vw,34rem);letter-spacing:-.02em;line-height:.74;margin:0 0 -.06em -.04em}
+.hero h1 .num{display:block;font-size:clamp(14rem,40vw,34rem);letter-spacing:-.02em;line-height:.74;margin:.08em 0 -.06em -.04em}
 .brief{padding-bottom:clamp(20px,4vw,56px);max-width:36rem}
 .brief .claim{margin:0 0 20px;font:800 clamp(2rem,3.6vw,3rem)/1.02 Stencil,Impact,sans-serif;letter-spacing:.01em}
 .brief p{margin:0 0 16px;color:#cfd5dd}
